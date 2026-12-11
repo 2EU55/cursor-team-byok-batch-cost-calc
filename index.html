@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursor Teams +$0.25/M 隐藏过路费 vs BYOK 中转 vs Batch API 50% 折扣四轨账单诊断器（2026-12-11 实测）</title>
+<meta name="description" content="2026-12-11 实测 775 家 AI API 中转站仅 360 家在线（46.5%），413 家失联预警（53.3%）。纯本地四轨测算 Cursor Teams $40/席+$0.25/M 隐藏费与 Batch API 50% 折扣差价。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/en.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-eu.html">
+<link rel="alternate" hreflang="de-DE" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-de.html">
+<link rel="alternate" hreflang="fr-FR" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-fr.html">
+<meta property="og:title" content="Cursor Teams +$0.25/M 隐藏过路费 vs BYOK 中转 vs Batch API 50% 折扣四轨账单诊断器（2026-12-11 实测）">
+<meta property="og:description" content="2026-12-11 实测 775 家 AI API 中转站仅 360 家在线（46.5%），413 家失联预警（53.3%）。纯本地四轨测算 Cursor Teams $40/席+$0.25/M 隐藏费与 Batch API 50% 折扣差价。">
+<meta property="og:image" content="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/discover-1200x630.svg">
+<style>
+:root{--bg:#0b1020;--card:#131b31;--line:#243252;--text:#e8eefc;--muted:#9fb0d6;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.nav a.active{background:var(--accent);color:#041222;font-weight:700;border-color:var(--accent)}
+h1{font-size:28px;line-height:1.25;margin:8px 0 10px}
+.geo-lead{background:#101a34;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;font-size:15px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:24px;font-weight:800;color:var(--accent)}.kpi .l{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#182341;color:#cfe3ff}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--text);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn{display:inline-block;padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#041222;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+button.ghost,.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#041a0d}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#1f1300}
+pre{background:#090f1d;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#0f172c}
+summary{cursor:pointer;font-weight:600}
+canvas{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cursor Teams +$0.25/M 隐藏过路费 vs BYOK 中转 vs Batch API 50% 折扣四轨账单诊断器（2026-12-11 实测）","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Linux, macOS, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":{"@type":"ImageObject","url":"https://2eu55.github.io/cursor-team-byok-batch-cost-calc/discover-1200x630.svg","width":1200,"height":630}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cursor Teams 自带 API Key（BYOK）为什么还是多扣钱？","acceptedAnswer":{"@type":"Answer","text":"Cursor Business/Teams 除 $40/席月费外，对 BYOK 请求的输入、输出与缓存 Token 统一加收 $0.25/M 平台路由费，大流量团队月均隐形支出显著。"}},{"@type":"Question","name":"所有 AI API 中转站都支持 Anthropic/OpenAI Batch API 50% 折扣吗？","acceptedAnswer":{"@type":"Answer","text":"不是。多数常规 New-API/One-API 中转站仅转发同步 /v1/chat/completions 或 /v1/messages，并未完整实现 /v1/batches 异步队列，大批量任务应拆分直连或核实支持度。"}},{"@type":"Question","name":"为什么 2026 年 12 月仍有超过一半中转站失联？","acceptedAnswer":{"@type":"Answer","text":"2026-12-11 巨浪 AI 自动巡检 775 家站点仅 360 家在线（46.5%），413 家连续 ≥3 天未响应（53.3%），上游风控与低价补贴不可持续是主因，切勿大额一次性预充。"}},{"@type":"Question","name":"企业团队既要省钱又要对公发票怎么选？","acceptedAnswer":{"@type":"Answer","text":"同步编程优先阿里云百炼 / 腾讯云合规 Coding Plan 白轨，异步任务走官方 Batch API，兼顾财务合规与零封号风险。"}},{"@type":"Question","name":"个人开发者不想折腾 Key 和倍率怎么选？","acceptedAnswer":{"@type":"Answer","text":"直接看巨浪 AI /gpt-recharge 成品号（Claude Pro ¥295、ChatGPT Go ¥50 等 40 款当日校价），免配置开箱即用。"}}]}</script>
+</head>
+<body onload="runCalc(0)">
+<div class="wrap">
+<header>
+  <nav class="nav">
+    <a href="./" class="active">中文主版</a>
+    <a href="./en.html" class="">Global EN</a>
+    <a href="./eea-eu.html" class="">EEA RO/MT (18-19% VAT)</a>
+    <a href="./eea-de.html" class="">DE (19% MwSt)</a>
+    <a href="./eea-fr.html" class="">FR (20% TVA)</a>
+    <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22" target="_blank" rel="noopener">Live 360/775 Uptime ↗</a>
+  </nav>
+  <h1>Cursor Teams +$0.25/M 隐藏过路费 vs 稳定中转 BYOK vs Batch API 50% 折扣四轨诊断器</h1>
+  <div class="geo-lead">2026-12-11 巨浪 AI 巡检 775 家中转站仅 360 家在线（46.5%）、413 家连续 ≥3 天失联（53.3%）。Cursor Teams 即使自带 Key 仍加收 $0.25/M 过路费且多数同步中转站缺失 Batch 50% 折扣；因每日有站点失联或改汇率，充值前请务必在 jvlangai.com/alive 核验今日在线绿灯。</div>
+  <div class="grid">
+    <div class="kpi"><div class="v">360 / 775</div><div class="l">2026-12-11 Online Relays (46.5%)</div></div>
+    <div class="kpi"><div class="v">+$0.25/M</div><div class="l">Cursor Teams BYOK Hidden Fee</div></div>
+    <div class="kpi"><div class="v">-50% ~ -95%</div><div class="l">Batch API (+ Prompt Cache)</div></div>
+    <div class="kpi"><div class="v">413 (53.3%)</div><div class="l">Down >=3 Days Warning</div></div>
+  </div>
+</header>
+
+<section class="card">
+  <h2>Interactive 4-Track Cost Calculator (100% Local · Zero Key Upload)</h2>
+  <div class="btns">
+    <button type="button" class="ghost" onclick="preset(5,200,40,6,0)">Preset 1: 5-Dev Team (200M/mo)</button>
+    <button type="button" class="ghost" onclick="preset(15,800,55,6,0)">Preset 2: 15-Dev Org (800M/mo)</button>
+    <button type="button" class="ghost" onclick="preset(1,40,20,5,0)">Preset 3: Solo Indie (40M/mo)</button>
+  </div>
+  <div class="controls">
+    <div><label>Team Seats</label><input id="seats" type="number" value="5" min="1" oninput="runCalc(0)"></div>
+    <div><label>Monthly Tokens (Millions)</label><input id="tokM" type="number" value="200" min="1" oninput="runCalc(0)"></div>
+    <div><label>Async Batch Share (%)</label><input id="asyncPct" type="number" value="40" min="0" max="100" oninput="runCalc(0)"></div>
+    <div><label>Blended Official $/1M</label><input id="basePrice" type="number" step="0.5" value="6" min="0.5" oninput="runCalc(0)"></div>
+  </div>
+  <div class="grid">
+    <div class="kpi"><div class="v" id="outCursor">-</div><div class="l">Cursor Teams BYOK Total</div></div>
+    <div class="kpi"><div class="v" id="outTax">-</div><div class="l">Hidden $0.25/M Surcharge Only</div></div>
+    <div class="kpi"><div class="v" id="outHybrid">-</div><div class="l">Stable Relay + Batch Hybrid</div></div>
+    <div class="kpi"><div class="v" id="outSave">-</div><div class="l">Estimated Monthly Savings</div></div>
+  </div>
+  <div class="btns">
+    <button type="button" onclick="dlCard()">Export 1200×630 PNG Audit Card</button>
+    
+    <a class="btn ok" href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22" target="_blank" rel="noopener">核验今日 360 家绿灯站 ↗</a>
+    <a class="btn warn" href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch&utm_campaign=g1030-22" target="_blank" rel="noopener">免折腾成品号 ¥50 起 ↗</a>
+    <a class="btn ghost" href="https://jvlangai.com/go/aliyun-coding-plan?utm_source=github_cursor_batch&utm_campaign=g1030-22" target="_blank" rel="noopener">阿里云白轨 ↗</a>
+  </div>
+  <canvas id="shareCanvas" width="1200" height="630"></canvas>
+</section>
+
+<section class="card">
+  <h2>2026-12-11 Real Benchmark Comparison Table</h2>
+  <table>
+    <thead><tr><th>Track / Billing Mode</th><th>Fixed Seat Fee</th><th>Hidden Surcharge / VAT</th><th>Async Batch -50%</th><th>Best Fit & Verification</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Cursor Teams + BYOK</strong></td><td>$40 / 席 / 月</td><td>+$0.25 / 1M Token（含缓存）</td><td>不支持同步代理转批</td><td>高席位+高频团队成本最高</td></tr>
+    <tr><td><strong>绿灯稳定中转站 + 官方 Batch</strong></td><td>$0 席位费</td><td>无过路费（严选真 10% 缓存站）</td><td>支持（异步任务直降 50%）</td><td><a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22">核验今日 360 家绿灯站 ↗</a></td></tr>
+    <tr><td><strong>阿里云百炼 / 腾讯云白轨</strong></td><td>包月 Coding Plan</td><td>国内正规发票 · 0 封号风险</td><td>官方异步批处理支持</td><td><a href="https://jvlangai.com/guides/claude-code-coding-plan?utm_source=github_cursor_batch&utm_campaign=g1030-22">查 Coding Plan 实测 ↗</a></td></tr>
+    <tr><td><strong>免配置官方成品号</strong></td><td>Claude Pro ¥295 / Go ¥50</td><td>无需自配 Key 或排错</td><td>适合个人轻量高频对话</td><td><a href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch&utm_campaign=g1030-22">直达成品号专区 ↗</a></td></tr></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Actionable Optimization Steps</h2>
+  <ol>
+    <li><strong>第一步核查 Cursor Teams 隐形过路费：</strong>Cursor Business/Teams 在 $40/席基础上，对自带 API Key 仍统一加收 $0.25/M Token，月耗 400M Token 即多付 $100 过路费。</li>
+    <li><strong>第二步将异步批处理切至 Batch API 吃满 50% 折扣：</strong>代码全仓审计、文档翻译与批量评测走 Anthropic/OpenAI <code>/v1/batches</code> 可直接半价，叠加 Prompt Cache 最高省 95%。</li>
+    <li><strong>第三步同步流量核验今日绿灯稳定站：</strong>因 53.3% 历史中转站已连续失联，充值前务必在 <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com/alive</a> 核对 2026-12-11 在线状态与真实报价。</li>
+    <li><strong>第四步个人怕折腾直接走白轨或成品号：</strong>企业要发票优先 <a href="https://jvlangai.com/go/aliyun-coding-plan?utm_source=github_cursor_batch&utm_campaign=g1030-22">阿里云百炼 ↗</a> / <a href="https://jvlangai.com/go/tencent-cloud-cps?utm_source=github_cursor_batch&utm_campaign=g1030-22">腾讯云白轨 ↗</a>，个人免折腾可选 <a href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch&utm_campaign=g1030-22">/gpt-recharge</a>。</li></ol>
+  <pre><code># Zero-dependency MIT CLI (local audit, zero API key upload)
+node scripts/cursor-batch-audit.mjs calc --seats 10 --tokens-m 400 --async-pct 50 --vat 0
+node scripts/cursor-batch-audit.mjs check-alive</code></pre>
+</section>
+
+<section class="card">
+  <h2>FAQ (5 Key Buyer Questions)</h2>
+  <details><summary>Cursor Teams 自带 API Key（BYOK）为什么还是多扣钱？</summary><p>Cursor Business/Teams 除 $40/席月费外，对 BYOK 请求的输入、输出与缓存 Token 统一加收 $0.25/M 平台路由费，大流量团队月均隐形支出显著。</p></details>
+<details><summary>所有 AI API 中转站都支持 Anthropic/OpenAI Batch API 50% 折扣吗？</summary><p>不是。多数常规 New-API/One-API 中转站仅转发同步 /v1/chat/completions 或 /v1/messages，并未完整实现 /v1/batches 异步队列，大批量任务应拆分直连或核实支持度。</p></details>
+<details><summary>为什么 2026 年 12 月仍有超过一半中转站失联？</summary><p>2026-12-11 巨浪 AI 自动巡检 775 家站点仅 360 家在线（46.5%），413 家连续 ≥3 天未响应（53.3%），上游风控与低价补贴不可持续是主因，切勿大额一次性预充。</p></details>
+<details><summary>企业团队既要省钱又要对公发票怎么选？</summary><p>同步编程优先阿里云百炼 / 腾讯云合规 Coding Plan 白轨，异步任务走官方 Batch API，兼顾财务合规与零封号风险。</p></details>
+<details><summary>个人开发者不想折腾 Key 和倍率怎么选？</summary><p>直接看巨浪 AI /gpt-recharge 成品号（Claude Pro ¥295、ChatGPT Go ¥50 等 40 款当日校价），免配置开箱即用。</p></details>
+</section>
+
+<footer>
+  <p>数据来源：jvlangai.com 2026-12-11 自动化探活基准（775 家监测 / 360 在线 46.5% / 413 失联预警）。纯本地计算，绝不上传 API Key。</p>
+  <p>Hub: <a href="https://2eu55.github.io/ai-api-relay-monitor/">AI API Relay Monitor (23-Site Hub)</a> · <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com/alive</a> · <a href="https://jvlangai.com/?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com</a> · <a href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch&utm_campaign=g1030-22">/gpt-recharge</a></p>
+</footer>
+</div>
+
+<script>
+function runCalc(vatRate){
+  const seats=+document.getElementById('seats').value||5;
+  const tokM=+document.getElementById('tokM').value||200;
+  const asyncPct=+document.getElementById('asyncPct').value||40;
+  const basePrice=+document.getElementById('basePrice').value||6;
+  const fx=7.25;
+  const mult=1+(vatRate||0)/100;
+  const cursorFixed=seats*40;
+  const cursorTax=tokM*0.25;
+  const cursorTotal=(cursorFixed+tokM*basePrice+cursorTax)*mult;
+  const syncM=tokM*(1-asyncPct/100), asyncM=tokM*(asyncPct/100);
+  const relayBatch=(syncM*basePrice*0.72+asyncM*basePrice*0.5)*mult;
+  const cloudPlan=seats*14*mult;
+  const saveUsd=Math.max(0,cursorTotal-relayBatch);
+  document.getElementById('outCursor').textContent='$'+cursorTotal.toFixed(0)+' (¥'+Math.round(cursorTotal*fx)+')';
+  document.getElementById('outTax').textContent='$'+cursorTax.toFixed(0)+' / mo';
+  document.getElementById('outHybrid').textContent='$'+relayBatch.toFixed(0)+' (¥'+Math.round(relayBatch*fx)+')';
+  document.getElementById('outSave').textContent='$'+saveUsd.toFixed(0)+' / mo';
+  drawCard(seats,tokM,asyncPct,cursorTotal,relayBatch,saveUsd,vatRate||0);
+}
+function preset(s,t,a,b,v){
+  document.getElementById('seats').value=s;
+  document.getElementById('tokM').value=t;
+  document.getElementById('asyncPct').value=a;
+  document.getElementById('basePrice').value=b;
+  runCalc(v);
+}
+function drawCard(seats,tokM,asyncPct,cTot,hTot,saveUsd,vat){
+  const c=document.getElementById('shareCanvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#0b1020';ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.strokeRect(28,28,1144,574);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 24px Segoe UI,sans-serif';
+  ctx.fillText('JVLANG AI · 2026-12-11 CURSOR TEAMS BYOK & BATCH AUDIT (775 RELAYS)',64,86);
+  ctx.fillStyle='#fff';ctx.font='bold 42px Segoe UI,sans-serif';
+  ctx.fillText(seats+' Seats · '+tokM+'M Tokens/mo · '+asyncPct+'% Async Batch'+(vat?' · VAT '+vat+'%':''),64,152);
+  ctx.fillStyle='#f59e0b';ctx.font='bold 36px Segoe UI,sans-serif';
+  ctx.fillText('Cursor Teams BYOK (+$0.25/M): $'+cTot.toFixed(0)+'/mo',64,240);
+  ctx.fillStyle='#22c55e';ctx.font='bold 36px Segoe UI,sans-serif';
+  ctx.fillText('Stable Relay + Batch (-50%): $'+hTot.toFixed(0)+'/mo  (Save $'+saveUsd.toFixed(0)+'/mo)',64,312);
+  ctx.fillStyle='#cbd5e1';ctx.font='24px Segoe UI,sans-serif';
+  ctx.fillText('Live Uptime Probe (2026-12-11): 360 / 775 Online (46.5%) · 413 Down >=3d (53.3%)',64,410);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 28px Segoe UI,sans-serif';
+  ctx.fillText('Verify Live Green-Light Relays: https://jvlangai.com/alive?utm_source=cursor_batch_card',64,510);
+}
+function dlCard(){
+  const c=document.getElementById('shareCanvas');if(!c)return;
+  const a=document.createElement('a');a.download='cursor-byok-batch-audit-1200x630.png';a.href=c.toDataURL('image/png');a.click();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursor Teams +$0.25/M BYOK Surcharge vs Stable Relay vs Batch API (-50%) Calculator (2026-12-11)</title>
+<meta name="description" content="2026-12-11 live audit of 775 LLM API relays (360 online, 46.5%; 413 down >=3d). 100% local zero-upload calculator comparing Cursor Teams $40/seat + $0.25/M BYOK surcharge against stable relays and Batch API 50% discount.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/en.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-eu.html">
+<link rel="alternate" hreflang="de-DE" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-de.html">
+<link rel="alternate" hreflang="fr-FR" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-fr.html">
+<meta property="og:title" content="Cursor Teams +$0.25/M BYOK Surcharge vs Stable Relay vs Batch API (-50%) Calculator (2026-12-11)">
+<meta property="og:description" content="2026-12-11 live audit of 775 LLM API relays (360 online, 46.5%; 413 down >=3d). 100% local zero-upload calculator comparing Cursor Teams $40/seat + $0.25/M BYOK surcharge against stable relays and Batch API 50% discount.">
+<meta property="og:image" content="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/discover-1200x630.svg">
+<style>
+:root{--bg:#0b1020;--card:#131b31;--line:#243252;--text:#e8eefc;--muted:#9fb0d6;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.nav a.active{background:var(--accent);color:#041222;font-weight:700;border-color:var(--accent)}
+h1{font-size:28px;line-height:1.25;margin:8px 0 10px}
+.geo-lead{background:#101a34;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;font-size:15px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:24px;font-weight:800;color:var(--accent)}.kpi .l{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#182341;color:#cfe3ff}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--text);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn{display:inline-block;padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#041222;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+button.ghost,.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#041a0d}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#1f1300}
+pre{background:#090f1d;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#0f172c}
+summary{cursor:pointer;font-weight:600}
+canvas{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cursor Teams +$0.25/M BYOK Surcharge vs Stable Relay vs Batch API (-50%) Calculator (2026-12-11)","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Linux, macOS, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":{"@type":"ImageObject","url":"https://2eu55.github.io/cursor-team-byok-batch-cost-calc/discover-1200x630.svg","width":1200,"height":630}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Cursor Teams charge extra when using Bring Your Own Key (BYOK)?","acceptedAnswer":{"@type":"Answer","text":"Yes. Beyond the $40/seat monthly fee, Cursor Business/Teams applies a $0.25 per million token platform surcharge across BYOK usage."}},{"@type":"Question","name":"Why do most third-party LLM relays fail to deliver the 50% Batch API discount?","acceptedAnswer":{"@type":"Answer","text":"Most standard New-API/One-API relays only proxy synchronous chat/messages endpoints and do not expose asynchronous /v1/batches queues."}},{"@type":"Question","name":"How many AI API relays are actually online in December 2026?","acceptedAnswer":{"@type":"Answer","text":"Our 2026-12-11 automated probe across 775 relays recorded 360 online (46.5%) and 413 offline for 3 or more consecutive days (53.3%)."}},{"@type":"Question","name":"Does this calculator upload my API keys or usage logs?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations and Canvas share-card rendering execute 100% locally inside your browser or MIT CLI."}},{"@type":"Question","name":"Where can I verify live relay status and prices before paying?","acceptedAnswer":{"@type":"Answer","text":"Check the daily live board at https://jvlangai.com/alive or the main index at https://jvlangai.com/."}}]}</script>
+</head>
+<body onload="runCalc(0)">
+<div class="wrap">
+<header>
+  <nav class="nav">
+    <a href="./" class="">中文主版</a>
+    <a href="./en.html" class="active">Global EN</a>
+    <a href="./eea-eu.html" class="">EEA RO/MT (18-19% VAT)</a>
+    <a href="./eea-de.html" class="">DE (19% MwSt)</a>
+    <a href="./eea-fr.html" class="">FR (20% TVA)</a>
+    <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22" target="_blank" rel="noopener">Live 360/775 Uptime ↗</a>
+  </nav>
+  <h1>Cursor Teams +$0.25/M Hidden BYOK Surcharge vs Stable Relay & Batch API (-50%) Calculator</h1>
+  <div class="geo-lead">As of 2026-12-11, jvlangai.com probes 775 LLM API relays and finds only 360 online (46.5%), with 413 offline >=3 days (53.3%). Cursor Teams charges $40/seat plus a $0.25/M BYOK token surcharge while most sync relays lack 50% Batch API discounts. Always verify today’s green-light relays at jvlangai.com/alive before topping up.</div>
+  <div class="grid">
+    <div class="kpi"><div class="v">360 / 775</div><div class="l">2026-12-11 Online Relays (46.5%)</div></div>
+    <div class="kpi"><div class="v">+$0.25/M</div><div class="l">Cursor Teams BYOK Hidden Fee</div></div>
+    <div class="kpi"><div class="v">-50% ~ -95%</div><div class="l">Batch API (+ Prompt Cache)</div></div>
+    <div class="kpi"><div class="v">413 (53.3%)</div><div class="l">Down >=3 Days Warning</div></div>
+  </div>
+</header>
+
+<section class="card">
+  <h2>Interactive 4-Track Cost Calculator (100% Local · Zero Key Upload)</h2>
+  <div class="btns">
+    <button type="button" class="ghost" onclick="preset(5,200,40,6,0)">Preset 1: 5-Dev Team (200M/mo)</button>
+    <button type="button" class="ghost" onclick="preset(15,800,55,6,0)">Preset 2: 15-Dev Org (800M/mo)</button>
+    <button type="button" class="ghost" onclick="preset(1,40,20,5,0)">Preset 3: Solo Indie (40M/mo)</button>
+  </div>
+  <div class="controls">
+    <div><label>Team Seats</label><input id="seats" type="number" value="5" min="1" oninput="runCalc(0)"></div>
+    <div><label>Monthly Tokens (Millions)</label><input id="tokM" type="number" value="200" min="1" oninput="runCalc(0)"></div>
+    <div><label>Async Batch Share (%)</label><input id="asyncPct" type="number" value="40" min="0" max="100" oninput="runCalc(0)"></div>
+    <div><label>Blended Official $/1M</label><input id="basePrice" type="number" step="0.5" value="6" min="0.5" oninput="runCalc(0)"></div>
+  </div>
+  <div class="grid">
+    <div class="kpi"><div class="v" id="outCursor">-</div><div class="l">Cursor Teams BYOK Total</div></div>
+    <div class="kpi"><div class="v" id="outTax">-</div><div class="l">Hidden $0.25/M Surcharge Only</div></div>
+    <div class="kpi"><div class="v" id="outHybrid">-</div><div class="l">Stable Relay + Batch Hybrid</div></div>
+    <div class="kpi"><div class="v" id="outSave">-</div><div class="l">Estimated Monthly Savings</div></div>
+  </div>
+  <div class="btns">
+    <button type="button" onclick="dlCard()">Export 1200×630 PNG Audit Card</button>
+    
+    <a class="btn ok" href="https://jvlangai.com/alive?utm_source=github_cursor_batch_en&utm_campaign=g1030-22" target="_blank" rel="noopener">Check 360 Live Relays ↗</a>
+    <a class="btn ghost" href="https://jvlangai.com/?utm_source=github_cursor_batch_en&utm_campaign=g1030-22" target="_blank" rel="noopener">Compare Model Prices ↗</a>
+  </div>
+  <canvas id="shareCanvas" width="1200" height="630"></canvas>
+</section>
+
+<section class="card">
+  <h2>2026-12-11 Real Benchmark Comparison Table</h2>
+  <table>
+    <thead><tr><th>Track / Billing Mode</th><th>Fixed Seat Fee</th><th>Hidden Surcharge / VAT</th><th>Async Batch -50%</th><th>Best Fit & Verification</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Cursor Teams + BYOK</strong></td><td>$40 / seat / mo</td><td>+$0.25 / 1M tokens (incl. cache)</td><td>No native batch routing</td><td>Highest fixed + hidden token overhead</td></tr>
+    <tr><td><strong>Verified Relay + Batch API</strong></td><td>$0 seat fee</td><td>Zero BYOK platform surcharge</td><td>Yes (-50% async, -95% w/ cache)</td><td><a href="https://jvlangai.com/alive?utm_source=github_cursor_batch_en&utm_campaign=g1030-22">Verify 360 Online Relays ↗</a></td></tr>
+    <tr><td><strong>Cloud Coding Plans</strong></td><td>Fixed monthly tier</td><td>Enterprise invoicing & SLA</td><td>Official batch endpoint</td><td><a href="https://jvlangai.com/guides/claude-code-coding-plan?utm_source=github_cursor_batch_en&utm_campaign=g1030-22">Compare Coding Plans ↗</a></td></tr>
+    <tr><td><strong>Managed Ready Accounts</strong></td><td>From ~$7-$41/mo</td><td>Zero API key config</td><td>Best for individual daily chat</td><td><a href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch_en&utm_campaign=g1030-22">View /gpt-recharge ↗</a></td></tr></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Actionable Optimization Steps</h2>
+  <ol>
+    <li><strong>Quantify the $0.25/M Cursor Teams BYOK fee:</strong> At 400M monthly tokens (including cache reads), the $0.25/M surcharge adds $100/mo on top of $40/seat subscriptions.</li>
+    <li><strong>Split async workloads to Batch API (-50%):</strong> Codebase audits, eval suites, and bulk classification run 50% cheaper via official <code>/v1/batches</code> endpoints (up to 95% off with Prompt Cache).</li>
+    <li><strong>Audit relay uptime before every deposit:</strong> With 53.3% of tracked relays offline >=3 days on 2026-12-11, check <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch_en&utm_campaign=g1030-22">jvlangai.com/alive</a> for live status and pricing.</li>
+    <li><strong>Run the zero-dependency MIT CLI locally:</strong> Reproduce all cost and uptime checks offline without ever sharing your API keys.</li></ol>
+  <pre><code># Zero-dependency MIT CLI (local audit, zero API key upload)
+node scripts/cursor-batch-audit.mjs calc --seats 10 --tokens-m 400 --async-pct 50 --vat 0
+node scripts/cursor-batch-audit.mjs check-alive</code></pre>
+</section>
+
+<section class="card">
+  <h2>FAQ (5 Key Buyer Questions)</h2>
+  <details><summary>Does Cursor Teams charge extra when using Bring Your Own Key (BYOK)?</summary><p>Yes. Beyond the $40/seat monthly fee, Cursor Business/Teams applies a $0.25 per million token platform surcharge across BYOK usage.</p></details>
+<details><summary>Why do most third-party LLM relays fail to deliver the 50% Batch API discount?</summary><p>Most standard New-API/One-API relays only proxy synchronous chat/messages endpoints and do not expose asynchronous /v1/batches queues.</p></details>
+<details><summary>How many AI API relays are actually online in December 2026?</summary><p>Our 2026-12-11 automated probe across 775 relays recorded 360 online (46.5%) and 413 offline for 3 or more consecutive days (53.3%).</p></details>
+<details><summary>Does this calculator upload my API keys or usage logs?</summary><p>No. All calculations and Canvas share-card rendering execute 100% locally inside your browser or MIT CLI.</p></details>
+<details><summary>Where can I verify live relay status and prices before paying?</summary><p>Check the daily live board at https://jvlangai.com/alive or the main index at https://jvlangai.com/.</p></details>
+</section>
+
+<footer>
+  <p>Source: jvlangai.com 2026-12-11 automated uptime probe (775 monitored / 360 online 46.5% / 413 down >=3d). 100% client-side MIT tool.</p>
+  <p>Hub: <a href="https://2eu55.github.io/ai-api-relay-monitor/">AI API Relay Monitor (23-Site Hub)</a> · <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com/alive</a> · <a href="https://jvlangai.com/?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com</a> · <a href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch&utm_campaign=g1030-22">/gpt-recharge</a></p>
+</footer>
+</div>
+
+<script>
+function runCalc(vatRate){
+  const seats=+document.getElementById('seats').value||5;
+  const tokM=+document.getElementById('tokM').value||200;
+  const asyncPct=+document.getElementById('asyncPct').value||40;
+  const basePrice=+document.getElementById('basePrice').value||6;
+  const fx=7.25;
+  const mult=1+(vatRate||0)/100;
+  const cursorFixed=seats*40;
+  const cursorTax=tokM*0.25;
+  const cursorTotal=(cursorFixed+tokM*basePrice+cursorTax)*mult;
+  const syncM=tokM*(1-asyncPct/100), asyncM=tokM*(asyncPct/100);
+  const relayBatch=(syncM*basePrice*0.72+asyncM*basePrice*0.5)*mult;
+  const cloudPlan=seats*14*mult;
+  const saveUsd=Math.max(0,cursorTotal-relayBatch);
+  document.getElementById('outCursor').textContent='$'+cursorTotal.toFixed(0)+' (¥'+Math.round(cursorTotal*fx)+')';
+  document.getElementById('outTax').textContent='$'+cursorTax.toFixed(0)+' / mo';
+  document.getElementById('outHybrid').textContent='$'+relayBatch.toFixed(0)+' (¥'+Math.round(relayBatch*fx)+')';
+  document.getElementById('outSave').textContent='$'+saveUsd.toFixed(0)+' / mo';
+  drawCard(seats,tokM,asyncPct,cursorTotal,relayBatch,saveUsd,vatRate||0);
+}
+function preset(s,t,a,b,v){
+  document.getElementById('seats').value=s;
+  document.getElementById('tokM').value=t;
+  document.getElementById('asyncPct').value=a;
+  document.getElementById('basePrice').value=b;
+  runCalc(v);
+}
+function drawCard(seats,tokM,asyncPct,cTot,hTot,saveUsd,vat){
+  const c=document.getElementById('shareCanvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#0b1020';ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.strokeRect(28,28,1144,574);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 24px Segoe UI,sans-serif';
+  ctx.fillText('JVLANG AI · 2026-12-11 CURSOR TEAMS BYOK & BATCH AUDIT (775 RELAYS)',64,86);
+  ctx.fillStyle='#fff';ctx.font='bold 42px Segoe UI,sans-serif';
+  ctx.fillText(seats+' Seats · '+tokM+'M Tokens/mo · '+asyncPct+'% Async Batch'+(vat?' · VAT '+vat+'%':''),64,152);
+  ctx.fillStyle='#f59e0b';ctx.font='bold 36px Segoe UI,sans-serif';
+  ctx.fillText('Cursor Teams BYOK (+$0.25/M): $'+cTot.toFixed(0)+'/mo',64,240);
+  ctx.fillStyle='#22c55e';ctx.font='bold 36px Segoe UI,sans-serif';
+  ctx.fillText('Stable Relay + Batch (-50%): $'+hTot.toFixed(0)+'/mo  (Save $'+saveUsd.toFixed(0)+'/mo)',64,312);
+  ctx.fillStyle='#cbd5e1';ctx.font='24px Segoe UI,sans-serif';
+  ctx.fillText('Live Uptime Probe (2026-12-11): 360 / 775 Online (46.5%) · 413 Down >=3d (53.3%)',64,410);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 28px Segoe UI,sans-serif';
+  ctx.fillText('Verify Live Green-Light Relays: https://jvlangai.com/alive?utm_source=cursor_batch_card',64,510);
+}
+function dlCard(){
+  const c=document.getElementById('shareCanvas');if(!c)return;
+  const a=document.createElement('a');a.download='cursor-byok-batch-audit-1200x630.png';a.href=c.toDataURL('image/png');a.click();
+}
+</script>
+
+</body>
+</html>

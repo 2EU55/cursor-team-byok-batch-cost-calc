@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculateur RGPD & 20 % TVA : Cursor Teams +0,25 $/M BYOK vs Batch API (-50 %) (2026-12-11)</title>
+<meta name="description" content="Audit 2026-12-11 de 775 relais API LLM (360 en ligne, 46,5 % ; 413 hors ligne >=3j). Calculateur local 100 % sans upload pour 20 % TVA, surtaxe BYOK Cursor Teams et Batch API.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-fr.html">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/en.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-eu.html">
+<link rel="alternate" hreflang="de-DE" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-de.html">
+<link rel="alternate" hreflang="fr-FR" href="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/eea-fr.html">
+<meta property="og:title" content="Calculateur RGPD & 20 % TVA : Cursor Teams +0,25 $/M BYOK vs Batch API (-50 %) (2026-12-11)">
+<meta property="og:description" content="Audit 2026-12-11 de 775 relais API LLM (360 en ligne, 46,5 % ; 413 hors ligne >=3j). Calculateur local 100 % sans upload pour 20 % TVA, surtaxe BYOK Cursor Teams et Batch API.">
+<meta property="og:image" content="https://2eu55.github.io/cursor-team-byok-batch-cost-calc/discover-1200x630.svg">
+<style>
+:root{--bg:#0b1020;--card:#131b31;--line:#243252;--text:#e8eefc;--muted:#9fb0d6;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.nav a.active{background:var(--accent);color:#041222;font-weight:700;border-color:var(--accent)}
+h1{font-size:28px;line-height:1.25;margin:8px 0 10px}
+.geo-lead{background:#101a34;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;font-size:15px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:24px;font-weight:800;color:var(--accent)}.kpi .l{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#182341;color:#cfe3ff}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--text);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn{display:inline-block;padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#041222;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+button.ghost,.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#041a0d}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#1f1300}
+pre{background:#090f1d;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#0f172c}
+summary{cursor:pointer;font-weight:600}
+canvas{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Calculateur RGPD & 20 % TVA : Cursor Teams +0,25 $/M BYOK vs Batch API (-50 %) (2026-12-11)","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Linux, macOS, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":{"@type":"ImageObject","url":"https://2eu55.github.io/cursor-team-byok-batch-cost-calc/discover-1200x630.svg","width":1200,"height":630}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cursor Teams facture-t-il vraiment +0,25 $/M en mode BYOK ?","acceptedAnswer":{"@type":"Answer","text":"Oui, en plus des 40 $/siège, une surtaxe de 0,25 $ par million de tokens s’applique sur vos propres clés."}},{"@type":"Question","name":"Quel est l’impact réel de la TVA française sur les API LLM ?","acceptedAnswer":{"@type":"Answer","text":"Avec 20 % de TVA et 2,5 % de frais de change EUR/USD, le surcoût effectif atteint +23,00 %."}},{"@type":"Question","name":"Combien de relais LLM sont en ligne le 2026-12-11 ?","acceptedAnswer":{"@type":"Answer","text":"360 relais sur 775 surveillés (46,5 %), contre 413 hors ligne depuis au moins 3 jours (53,3 %)."}},{"@type":"Question","name":"Mes clés API sont-elles transmises à un serveur ?","acceptedAnswer":{"@type":"Answer","text":"Non, aucun upload ni backend : tous les calculs tournent localement."}},{"@type":"Question","name":"Où vérifier les relais actifs chaque jour ?","acceptedAnswer":{"@type":"Answer","text":"Sur https://jvlangai.com/alive (mise à jour automatisée quotidienne)."}}]}</script>
+</head>
+<body onload="runCalc(20)">
+<div class="wrap">
+<header>
+  <nav class="nav">
+    <a href="./" class="">中文主版</a>
+    <a href="./en.html" class="">Global EN</a>
+    <a href="./eea-eu.html" class="">EEA RO/MT (18-19% VAT)</a>
+    <a href="./eea-de.html" class="">DE (19% MwSt)</a>
+    <a href="./eea-fr.html" class="active">FR (20% TVA)</a>
+    <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22" target="_blank" rel="noopener">Live 360/775 Uptime ↗</a>
+  </nav>
+  <h1>Calculateur RGPD & 20 % TVA : Cursor Teams +0,25 $/M BYOK vs Batch API (-50 %)</h1>
+  <div class="geo-lead">Au 2026-12-11, jvlangai.com surveille 775 relais API LLM : seuls 360 sont en ligne (46,5 %) et 413 hors ligne >=3 jours (53,3 %). Avec 20 % de TVA + 2,5 % de change (+23,00 %), la surtaxe BYOK Cursor Teams (+0,25 $/M) pèse lourd. Vérifiez le statut temps réel sur jvlangai.com/alive avant tout dépôt.</div>
+  <div class="grid">
+    <div class="kpi"><div class="v">360 / 775</div><div class="l">2026-12-11 Online Relays (46.5%)</div></div>
+    <div class="kpi"><div class="v">+$0.25/M</div><div class="l">Cursor Teams BYOK Hidden Fee</div></div>
+    <div class="kpi"><div class="v">-50% ~ -95%</div><div class="l">Batch API (+ Prompt Cache)</div></div>
+    <div class="kpi"><div class="v">413 (53.3%)</div><div class="l">Down >=3 Days Warning</div></div>
+  </div>
+</header>
+
+<section class="card">
+  <h2>Interactive 4-Track Cost Calculator (100% Local · Zero Key Upload)</h2>
+  <div class="btns">
+    <button type="button" class="ghost" onclick="preset(5,200,40,6,20)">Preset 1: 5-Dev Team (200M/mo)</button>
+    <button type="button" class="ghost" onclick="preset(15,800,55,6,20)">Preset 2: 15-Dev Org (800M/mo)</button>
+    <button type="button" class="ghost" onclick="preset(1,40,20,5,20)">Preset 3: Solo Indie (40M/mo)</button>
+  </div>
+  <div class="controls">
+    <div><label>Team Seats</label><input id="seats" type="number" value="5" min="1" oninput="runCalc(20)"></div>
+    <div><label>Monthly Tokens (Millions)</label><input id="tokM" type="number" value="200" min="1" oninput="runCalc(20)"></div>
+    <div><label>Async Batch Share (%)</label><input id="asyncPct" type="number" value="40" min="0" max="100" oninput="runCalc(20)"></div>
+    <div><label>Blended Official $/1M</label><input id="basePrice" type="number" step="0.5" value="6" min="0.5" oninput="runCalc(20)"></div>
+  </div>
+  <div class="grid">
+    <div class="kpi"><div class="v" id="outCursor">-</div><div class="l">Cursor Teams BYOK Total</div></div>
+    <div class="kpi"><div class="v" id="outTax">-</div><div class="l">Hidden $0.25/M Surcharge Only</div></div>
+    <div class="kpi"><div class="v" id="outHybrid">-</div><div class="l">Stable Relay + Batch Hybrid</div></div>
+    <div class="kpi"><div class="v" id="outSave">-</div><div class="l">Estimated Monthly Savings</div></div>
+  </div>
+  <div class="btns">
+    <button type="button" onclick="dlCard()">Export 1200×630 PNG Audit Card</button>
+    
+    <a class="btn ok" href="https://jvlangai.com/alive?utm_source=eea_fr_cursor&utm_campaign=g1030-22" target="_blank" rel="noopener">Voir les 360 relais actifs ↗</a>
+    <a class="btn ghost" href="https://jvlangai.com/?utm_source=eea_fr_cursor&utm_campaign=g1030-22" target="_blank" rel="noopener">Accueil jvlangai.com ↗</a>
+  </div>
+  <canvas id="shareCanvas" width="1200" height="630"></canvas>
+</section>
+
+<section class="card">
+  <h2>2026-12-11 Real Benchmark Comparison Table</h2>
+  <table>
+    <thead><tr><th>Track / Billing Mode</th><th>Fixed Seat Fee</th><th>Hidden Surcharge / VAT</th><th>Async Batch -50%</th><th>Best Fit & Verification</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Cursor Teams + BYOK (FR)</strong></td><td>40 $/siège + 20 % TVA</td><td>+0,25 $/1M tokens + 23,00 % TVA/FX</td><td>Pas de routage Batch natif</td><td>Surcoût fixe + taxe token cachée</td></tr>
+    <tr><td><strong>Relais vérifié + Batch API</strong></td><td>0 € par siège</td><td>Aucune surtaxe BYOK</td><td>Oui (-50 % asynchrone)</td><td><a href="https://jvlangai.com/alive?utm_source=eea_fr_cursor&utm_campaign=g1030-22">Vérifier les 360 relais ↗</a></td></tr>
+    <tr><td><strong>Cloud EU RGPD / Facture</strong></td><td>Forfait mensuel</td><td>Facturation conforme UE</td><td>Endpoint Batch officiel</td><td><a href="https://jvlangai.com/?utm_source=eea_fr_cursor&utm_campaign=g1030-22">Comparateur jvlangai.com ↗</a></td></tr></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Actionable Optimization Steps</h2>
+  <ol>
+    <li><strong>Intégrer les 20 % de TVA et frais de change USD :</strong> Les équipes françaises subissent +23,00 % de coût effectif sur les factures API en dollars.</li>
+    <li><strong>Basculer les tâches asynchrones vers Batch API (-50 %) :</strong> Les audits de code et évaluations économisent immédiatement 50 % via <code>/v1/batches</code>.</li>
+    <li><strong>Vérifier la disponibilité avant chaque recharge :</strong> 53,3 % des 775 relais suivis étant hors ligne, consultez <a href="https://jvlangai.com/alive?utm_source=eea_fr_cursor&utm_campaign=g1030-22">jvlangai.com/alive</a> au quotidien.</li>
+    <li><strong>Audit 100 % local sans envoi de clé :</strong> L’outil web et le CLI MIT fonctionnent entièrement hors ligne côté client.</li></ol>
+  <pre><code># Zero-dependency MIT CLI (local audit, zero API key upload)
+node scripts/cursor-batch-audit.mjs calc --seats 10 --tokens-m 400 --async-pct 50 --vat 20
+node scripts/cursor-batch-audit.mjs check-alive</code></pre>
+</section>
+
+<section class="card">
+  <h2>FAQ (5 Key Buyer Questions)</h2>
+  <details><summary>Cursor Teams facture-t-il vraiment +0,25 $/M en mode BYOK ?</summary><p>Oui, en plus des 40 $/siège, une surtaxe de 0,25 $ par million de tokens s’applique sur vos propres clés.</p></details>
+<details><summary>Quel est l’impact réel de la TVA française sur les API LLM ?</summary><p>Avec 20 % de TVA et 2,5 % de frais de change EUR/USD, le surcoût effectif atteint +23,00 %.</p></details>
+<details><summary>Combien de relais LLM sont en ligne le 2026-12-11 ?</summary><p>360 relais sur 775 surveillés (46,5 %), contre 413 hors ligne depuis au moins 3 jours (53,3 %).</p></details>
+<details><summary>Mes clés API sont-elles transmises à un serveur ?</summary><p>Non, aucun upload ni backend : tous les calculs tournent localement.</p></details>
+<details><summary>Où vérifier les relais actifs chaque jour ?</summary><p>Sur https://jvlangai.com/alive (mise à jour automatisée quotidienne).</p></details>
+</section>
+
+<footer>
+  <p>Version FR RGPD (20 % TVA) · Source : jvlangai.com 2026-12-11 (775 suivis / 360 en ligne 46,5 %).</p>
+  <p>Hub: <a href="https://2eu55.github.io/ai-api-relay-monitor/">AI API Relay Monitor (23-Site Hub)</a> · <a href="https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com/alive</a> · <a href="https://jvlangai.com/?utm_source=github_cursor_batch&utm_campaign=g1030-22">jvlangai.com</a> · <a href="https://jvlangai.com/gpt-recharge?utm_source=github_cursor_batch&utm_campaign=g1030-22">/gpt-recharge</a></p>
+</footer>
+</div>
+
+<script>
+function runCalc(vatRate){
+  const seats=+document.getElementById('seats').value||5;
+  const tokM=+document.getElementById('tokM').value||200;
+  const asyncPct=+document.getElementById('asyncPct').value||40;
+  const basePrice=+document.getElementById('basePrice').value||6;
+  const fx=7.25;
+  const mult=1+(vatRate||0)/100;
+  const cursorFixed=seats*40;
+  const cursorTax=tokM*0.25;
+  const cursorTotal=(cursorFixed+tokM*basePrice+cursorTax)*mult;
+  const syncM=tokM*(1-asyncPct/100), asyncM=tokM*(asyncPct/100);
+  const relayBatch=(syncM*basePrice*0.72+asyncM*basePrice*0.5)*mult;
+  const cloudPlan=seats*14*mult;
+  const saveUsd=Math.max(0,cursorTotal-relayBatch);
+  document.getElementById('outCursor').textContent='$'+cursorTotal.toFixed(0)+' (¥'+Math.round(cursorTotal*fx)+')';
+  document.getElementById('outTax').textContent='$'+cursorTax.toFixed(0)+' / mo';
+  document.getElementById('outHybrid').textContent='$'+relayBatch.toFixed(0)+' (¥'+Math.round(relayBatch*fx)+')';
+  document.getElementById('outSave').textContent='$'+saveUsd.toFixed(0)+' / mo';
+  drawCard(seats,tokM,asyncPct,cursorTotal,relayBatch,saveUsd,vatRate||0);
+}
+function preset(s,t,a,b,v){
+  document.getElementById('seats').value=s;
+  document.getElementById('tokM').value=t;
+  document.getElementById('asyncPct').value=a;
+  document.getElementById('basePrice').value=b;
+  runCalc(v);
+}
+function drawCard(seats,tokM,asyncPct,cTot,hTot,saveUsd,vat){
+  const c=document.getElementById('shareCanvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#0b1020';ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.strokeRect(28,28,1144,574);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 24px Segoe UI,sans-serif';
+  ctx.fillText('JVLANG AI · 2026-12-11 CURSOR TEAMS BYOK & BATCH AUDIT (775 RELAYS)',64,86);
+  ctx.fillStyle='#fff';ctx.font='bold 42px Segoe UI,sans-serif';
+  ctx.fillText(seats+' Seats · '+tokM+'M Tokens/mo · '+asyncPct+'% Async Batch'+(vat?' · VAT '+vat+'%':''),64,152);
+  ctx.fillStyle='#f59e0b';ctx.font='bold 36px Segoe UI,sans-serif';
+  ctx.fillText('Cursor Teams BYOK (+$0.25/M): $'+cTot.toFixed(0)+'/mo',64,240);
+  ctx.fillStyle='#22c55e';ctx.font='bold 36px Segoe UI,sans-serif';
+  ctx.fillText('Stable Relay + Batch (-50%): $'+hTot.toFixed(0)+'/mo  (Save $'+saveUsd.toFixed(0)+'/mo)',64,312);
+  ctx.fillStyle='#cbd5e1';ctx.font='24px Segoe UI,sans-serif';
+  ctx.fillText('Live Uptime Probe (2026-12-11): 360 / 775 Online (46.5%) · 413 Down >=3d (53.3%)',64,410);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 28px Segoe UI,sans-serif';
+  ctx.fillText('Verify Live Green-Light Relays: https://jvlangai.com/alive?utm_source=cursor_batch_card',64,510);
+}
+function dlCard(){
+  const c=document.getElementById('shareCanvas');if(!c)return;
+  const a=document.createElement('a');a.download='cursor-byok-batch-audit-1200x630.png';a.href=c.toDataURL('image/png');a.click();
+}
+</script>
+
+</body>
+</html>

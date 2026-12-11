@@ -1,0 +1,2 @@
+{"custom_id":"job-001","method":"POST","url":"/v1/chat/completions","body":{"model":"gpt-5-5","messages":[{"role":"user","content":"Summarize API changelog diff."}]}}
+{"custom_id":"job-002","method":"POST","url":"/v1/chat/completions","body":{"model":"gpt-5-5","messages":[{"role":"user","content":"Classify 500 support tickets into 4 categories."}]}}

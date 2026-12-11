@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-11",
+  "source": "https://jvlangai.com/alive",
+  "monitoringSummary": {
+    "totalMonitored": 775,
+    "onlineToday": 360,
+    "survivalRatePct": 46.5,
+    "newlyDownThisWeek": 2,
+    "down3PlusDaysWarning": 413,
+    "downWarningPct": 53.3
+  },
+  "cursorTeamsHiddenCost": {
+    "seatUsdPerMonth": 40,
+    "byokSurchargeUsdPerMillionTokens": 0.25,
+    "appliesTo": [
+      "input_tokens",
+      "output_tokens",
+      "cache_read_tokens",
+      "cache_write_tokens"
+    ]
+  },
+  "batchApiDiscount": {
+    "anthropicBatchDiscountPct": 50,
+    "openaiBatchDiscountPct": 50,
+    "maxCombinedWithPromptCachePct": 95,
+    "note": "Most sync-only New-API relays do not expose /v1/batches; verify relay or route async jobs directly."
+  },
+  "eeaVatRates2026": [
+    {
+      "country": "Romania (RO)",
+      "tax": "TVA",
+      "ratePct": 19,
+      "fxFeePct": 2.5,
+      "effectiveMarkupPct": 21.98
+    },
+    {
+      "country": "Malta (MT)",
+      "tax": "VAT",
+      "ratePct": 18,
+      "fxFeePct": 2.5,
+      "effectiveMarkupPct": 20.95
+    },
+    {
+      "country": "Germany (DE)",
+      "tax": "MwSt",
+      "ratePct": 19,
+      "fxFeePct": 2.5,
+      "effectiveMarkupPct": 21.98
+    },
+    {
+      "country": "France (FR)",
+      "tax": "TVA",
+      "ratePct": 20,
+      "fxFeePct": 2.5,
+      "effectiveMarkupPct": 23
+    }
+  ],
+  "verifyLiveUrl": "https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22"
+}
