@@ -1,5 +1,9 @@
 # Cursor Teams +$0.25/M BYOK Surcharge vs Stable Relay & Batch API (-50%) Audit Kit
 
+<!-- JVLANG_W54_SYNC -->
+> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
+<!-- /JVLANG_W54_SYNC -->
+
 > **2026-12-11 Live Benchmark**: Out of **775** monitored LLM API relays on [jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_cursor_batch&utm_campaign=g1030-22), only **360 are online (46.5%)** and **413 have been down >=3 days (53.3%)**. Cursor Business/Teams ($40/seat) charges a hidden **+$0.25/M BYOK token surcharge**, while most sync-only relays lack **50% Batch API discounts**.
 
 ## Live 100% Local Interactive Calculators (Zero Key Upload)
