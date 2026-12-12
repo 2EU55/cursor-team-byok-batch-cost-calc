@@ -1,9 +1,13 @@
 #!/usr/bin/env node
-// Pure zero-dependency MIT CLI for Cursor Teams BYOK surcharge & Batch API 50% cost audit
+// Pure zero-dependency MIT CLI for hypothetical Cursor Teams BYOK surcharge & Batch API cost illustration.
 // Never collects or uploads any API keys.
 
 const args = process.argv.slice(2);
 const cmd = args[0] || 'help';
+
+const BOUNDARY_NOTE = 'Official homepage reachability does not guarantee API call success, billing consistency, or fund safety; a single outage does not equal runaway.';
+const ALIVE_URL = 'https://jvlangai.com/alive?utm_source=github&utm_campaign=g1030-18';
+const AUDITOR_URL = 'https://jvlangai.com/tools/relay-rate-auditor?utm_source=github&utm_campaign=g1030-18';
 
 function calc({ seats = 5, monthlyM = 200, asyncPct = 40, baseUsdPerM = 6, vatPct = 0 }) {
   const cursorFixed = seats * 40;
@@ -17,16 +21,19 @@ function calc({ seats = 5, monthlyM = 200, asyncPct = 40, baseUsdPerM = 6, vatPc
   const cloudCodingPlanTotal = seats * 14 * (1 + vatPct / 100);
 
   return {
+    note: 'Hypothetical illustration using caller-supplied parameters; verify live multipliers and official pricing separately.',
     seats,
     monthlyMillionTokens: monthlyM,
     asyncBatchSharePct: asyncPct,
     vatPct,
     cursorTeamsByokUsd: Number(cursorTotal.toFixed(2)),
     cursorHiddenSurchargeOnlyUsd: Number(cursorSurcharge.toFixed(2)),
-    stableRelayPlusBatchUsd: Number(hybridBatchTotal.toFixed(2)),
-    cloudCodingPlanBaselineUsd: Number(cloudCodingPlanTotal.toFixed(2)),
-    monthlySavingsUsd: Number((cursorTotal - hybridBatchTotal).toFixed(2)),
-    verifyLiveRelays: 'https://jvlangai.com/alive?utm_source=cli_cursor_batch&utm_campaign=g1030-22'
+    illustrativeRelayPlusBatchUsd: Number(hybridBatchTotal.toFixed(2)),
+    illustrativeCodingPlanUsd: Number(cloudCodingPlanTotal.toFixed(2)),
+    illustrativeDeltaUsd: Number((cursorTotal - hybridBatchTotal).toFixed(2)),
+    rateAuditorTool: AUDITOR_URL,
+    verifyLiveRelays: ALIVE_URL,
+    boundaryNote: BOUNDARY_NOTE
   };
 }
 
@@ -34,14 +41,20 @@ async function checkAlive() {
   const res = await fetch('https://jvlangai.com/assets/v2/data/alive.json');
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const d = await res.json();
+  const s = (d.s || []).length;
+  const r = (d.r || []).length;
+  const w = (d.w || []).length;
+  const u = (d.u || []).length;
   console.log(JSON.stringify({
     day: d.day,
-    online: (d.s || []).length,
-    newlyDown: (d.r || []).length,
-    down3PlusDays: (d.w || []).length,
-    totalMonitored: (d.s || []).length + (d.r || []).length + (d.w || []).length,
-    top5Online: (d.s || []).slice(0, 5).map(x => ({ name: x.n, quotes: x.q, verify: 'https://jvlangai.com' + x.d })),
-    source: 'https://jvlangai.com/alive?utm_source=cli_cursor_batch'
+    stable: s,
+    recentDown: r,
+    consecutiveDownAlert: w,
+    insufficientEvidence: u,
+    totalMonitored: s + r + w + u,
+    sampleStableRelays: (d.s || []).slice(0, 5).map(x => ({ name: x.n, quotes: x.q, detail: 'https://jvlangai.com' + x.d })),
+    source: ALIVE_URL,
+    boundaryNote: BOUNDARY_NOTE
   }, null, 2));
 }
 
@@ -65,7 +78,7 @@ if (cmd === 'calc') {
     { region: 'France (FR)', tax: '20% TVA', result: calc({ seats: 5, monthlyM: 200, asyncPct: 40, vatPct: 20 }) }
   ], null, 2));
 } else if (cmd === 'batch-template') {
-  console.log('{"custom_id":"job-1","method":"POST","url":"/v1/chat/completions","body":{"model":"gpt-5-5","messages":[{"role":"user","content":"Review diff"}]}}');
+  console.log('{"custom_id":"job-1","method":"POST","url":"/v1/chat/completions","body":{"model":"<your-model-id>","messages":[{"role":"user","content":"Review diff"}]}}');
 } else if (cmd === 'check-alive') {
   checkAlive().catch(e => { console.error(e.message); process.exit(1); });
 } else {
